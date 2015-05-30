@@ -101,7 +101,11 @@ https://docs.python.org/3.4/index.html
   - word_id를 넣어주면 그에 맞는 word_string이 나온다. (redis로 구현되어 있으므로 빠르다. 가급적 이쪽을 사용)
   - 넣어주는 값은 int값이 아닌 word_id를 string으로 변환시킨 값으로 `str(253)`같은 형태로 넣어주면 된다. 
 
-- `tag_insert(word_id, tag)`
+- `get_word_data(word_id: int)`
+  - word_id를 넣으면 word_rank 테이블로부터 그에 맞는 값들(dict형식)이 나온다.
+  - 'word_id', 'word_string', 'rank_good', 'rank_bad', 'viewed', 'fresh_rate'값이 들어있음
+
+- `tag_insert(word_id: int, tag: int)`
   - 한 word_id에 새로 tag를 넣어준다. (tag가 없을때만)
   - tag의 값은 그 태그에 연결된 word_id이다. (word_string이 아님)
 
